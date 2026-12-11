@@ -206,15 +206,17 @@ impl BoundingBox {
 
 /// One object's label, pixel bounds, sampled depth, and confidence.
 ///
-/// Serde/`UniFFI` fields are `name`, `xyxy`, `distance`, and `confidence`. `distance`
-/// is depth at the floored box center (meters for the supported YOLO depth
-/// models), or the average of both distances for a merged cyclist. Fields are
-/// private to Rust callers; use Serde or `Debug` to inspect all values.
+/// Serde/`UniFFI` fields are `name`, `xyxy`, `distance`, and `confidence`.
 #[derive(Debug, Clone, Serialize, Deserialize, uniffi::Record)]
 pub struct Detection {
+    /// Detected object class.
     pub name: DetectionType,
+    /// Bounding box in pixel coordinates, as `(x1, y1, x2, y2)`.
     pub xyxy: BoundingBox,
+    /// Depth sampled at the floored box center (meters for the supported YOLO
+    /// depth models), or the average of both distances for a merged cyclist.
     pub distance: f32,
+    /// Model confidence score, averaged for a merged cyclist.
     pub confidence: f32,
 }
 

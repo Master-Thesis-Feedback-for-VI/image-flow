@@ -1,3 +1,5 @@
+//! Fetches raw Nominatim data for a fixed set of coordinates and writes it to `nominatim_raw_fetch.json`.
+
 use std::{
     collections::HashMap,
     io::ErrorKind,
@@ -12,7 +14,8 @@ use image_flow::{
 use serde_json::json;
 use tokio::fs;
 
-pub static AUTH_AGENT: LazyLock<Option<AuthToHost>> = LazyLock::new(|| {
+/// Credentials and host URLs for the requesters, read from build-time env vars.
+static AUTH_AGENT: LazyLock<Option<AuthToHost>> = LazyLock::new(|| {
     let user_name = option_env!("USER_AGENT_NAME");
     let passwd = option_env!("PASSWORD");
     let overpass_url = option_env!("OVERPASS_URL");

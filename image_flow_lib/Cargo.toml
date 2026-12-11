@@ -81,3 +81,6 @@ perf = { level = "deny", priority = -1 }
 style = { level = "deny", priority = -1 }
 suspicious = { level = "deny", priority = -1 }
 unwrap_used = "deny"
+
+[lints.rust]
+missing_docs = "deny"
