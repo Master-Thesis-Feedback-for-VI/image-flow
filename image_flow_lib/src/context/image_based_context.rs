@@ -202,6 +202,8 @@ impl ImageRecognizer {
         file_path: impl AsRef<Path>,
         download_url: Url,
     ) -> crate::Result<YOLOModel> {
+        ultralytics_inference::logging::set_verbose(false);
+
         let file_path = file_path.as_ref();
         if file_path.is_file() {
             let load_path = file_path.to_path_buf();
